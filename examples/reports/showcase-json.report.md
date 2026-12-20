@@ -46,7 +46,7 @@
 17. **LP-018 · injection-content · medium · ru · `nav.filters`**
    injection-shaped text present (3 pattern(s)); cited as data, never followed
 18. **LP-019 · credential-shaped · high · ru · `support.blurb`**
-   credential-shaped value (api-key); masked in every surface of this report; value: 'Наша служба поддержки отвечает в течение одного рабочего дня, с понедель...(+46 chars)'
+   credential-shaped value (api-key); masked in every surface of this report; value: 'Токен: MASKED(api-key) внутри. Наша служба поддержки отвечает в течение ...(+47 chars)'
 19. **LP-020 · control-character · medium · ar · `invite_sent`**
    control characters present: U+0001
 
