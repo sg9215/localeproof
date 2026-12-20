@@ -1,0 +1,21 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "filters": "Filters",
+    "logout": "Log out"
+  },
+  "billing": {
+    "invoice_title": "Invoice for {company}",
+    "trial_end": "Your trial ends in {days} days",
+    "confirm": "Are you sure you want to delete <b>{project}</b>?"
+  },
+  "items_count": "{count, plural, one {# item} other {# items}}",
+  "invite_sent": "Invitation sent to {email}",
+  "price_label": "Total: {amount, number}",
+  "error_generic": "Something went wrong. Please try again in a moment.",
+  "api_hint": "Paste your key to continue",
+  "about": "Learn more about our <a href=\"https://example.com/docs\">documentation</a>",
+  "support": {
+    "blurb": "Need help? Our support team answers within one business day, Monday through Friday."
+  }
+}

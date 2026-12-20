@@ -1,0 +1,76 @@
+{
+  "counts": {
+    "findings": 6,
+    "high": 3,
+    "low": 1,
+    "medium": 2
+  },
+  "engine": "localeproof/1.0.0",
+  "exit_code": 1,
+  "findings": [
+    {
+      "code": "LP-003",
+      "evidence": "msgstr is byte-identical to the msgid; untranslated",
+      "key": "Save changes",
+      "locale": "de",
+      "name": "untranslated-identical",
+      "severity": "medium"
+    },
+    {
+      "code": "LP-004",
+      "evidence": "source has printf placeholder 'auto'; missing from the locale msgstr (msgid: 'Retrying in %d seconds')",
+      "key": "Retrying in %d seconds",
+      "locale": "de",
+      "name": "placeholder-dropped",
+      "severity": "high"
+    },
+    {
+      "code": "LP-004",
+      "evidence": "source has printf placeholder 'auto'; missing from the locale msgstr (msgid: 'Retrying in %d seconds')",
+      "key": "Retrying in %d seconds",
+      "locale": "de",
+      "name": "placeholder-dropped",
+      "severity": "high"
+    },
+    {
+      "code": "LP-009",
+      "evidence": "header declares nplurals=2 but only 1 plural slot(s) are translated (msgid: 'Retrying in %d seconds')",
+      "key": "Retrying in %d seconds",
+      "locale": "de",
+      "name": "plural-slot-mismatch",
+      "severity": "high"
+    },
+    {
+      "code": "LP-012",
+      "evidence": "no translated msgstr (msgid: 'Loading')",
+      "key": "Loading",
+      "locale": "de",
+      "name": "empty-translation",
+      "severity": "medium"
+    },
+    {
+      "code": "LP-022",
+      "evidence": "entry is marked #, fuzzy (unfinished machine-or-draft translation)",
+      "key": "Disk full",
+      "locale": "de",
+      "name": "fuzzy-translation",
+      "severity": "low"
+    }
+  ],
+  "locales": [
+    {
+      "format": "po",
+      "keys": 6,
+      "path": "examples/fixtures/errors.de.po",
+      "tag": "de"
+    }
+  ],
+  "notes": [],
+  "source": {
+    "format": "po",
+    "keys": 6,
+    "language": "en",
+    "path": "examples/fixtures/errors.pot"
+  },
+  "verdict": "BROKEN"
+}

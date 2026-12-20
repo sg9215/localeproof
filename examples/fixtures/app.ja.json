@@ -1,0 +1,21 @@
+{
+  "nav": {
+    "dashboard": "ダッシュボード",
+    "filters": "フィルター",
+    "logout": "ログアウト"
+  },
+  "billing": {
+    "invoice_title": "{company} の請求書",
+    "trial_end": "トライアルはあと {days} 日で終了します",
+    "confirm": "<b>{project}</b> を削除してもよろしいですか？"
+  },
+  "items_count": "{count, plural, other {#件}}",
+  "invite_sent": "{email} に招待を送信しました",
+  "price_label": "合計: {amount, number}",
+  "error_generic": "問題が発生しました。しばらくしてからもう一度お試しください。",
+  "api_hint": "続行するにはキーを貼り付けてください",
+  "about": "詳しくは<a href=\"https://example.com/docs\">ドキュメント</a>をご覧ください",
+  "support": {
+    "blurb": "サポートチームが営業日1日以内に返信します（月曜〜金曜）。"
+  }
+}

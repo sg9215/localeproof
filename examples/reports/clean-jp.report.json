@@ -1,0 +1,27 @@
+{
+  "counts": {
+    "findings": 0,
+    "high": 0,
+    "low": 0,
+    "medium": 0
+  },
+  "engine": "localeproof/1.0.0",
+  "exit_code": 0,
+  "findings": [],
+  "locales": [
+    {
+      "format": "json",
+      "keys": 13,
+      "path": "examples/fixtures/app.ja.json",
+      "tag": "ja"
+    }
+  ],
+  "notes": [],
+  "source": {
+    "format": "json",
+    "keys": 13,
+    "language": "en",
+    "path": "examples/fixtures/app.json"
+  },
+  "verdict": "CLEAN"
+}

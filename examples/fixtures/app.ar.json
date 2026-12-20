@@ -1,0 +1,21 @@
+{
+  "nav": {
+    "dashboard": 5,
+    "filters": "مرشحات",
+    "logout": "تسجيل الخروج"
+  },
+  "billing": {
+    "invoice_title": "فاتورة لـ {company}",
+    "trial_end": "تنتهي فترتك التجريبية خلال %d يومًا",
+    "confirm": "هل أنت متأكد أنك تريد حذف <b>{project}</b>؟"
+  },
+  "items_count": "{count, plural, zero {# عنصر} one {# عنصر واحد} two {# عنصرين} few {# عناصر} many {# عنصرًا} other {# عنصر}}",
+  "invite_sent": "تم إرسال الدعوة إلى {email}\u0001",
+  "price_label": "الإجمالي: {amount, date}",
+  "error_generic": "حدث خطأ ما. حاول مرة أخرى بعد قليل.",
+  "api_hint": "الصق مفتاحك للمتابعة",
+  "about": "اعرف المزيد في <a href=\"https://example.com/docs\">الوثائق</a> الخاصة بنا",
+  "support": {
+    "blurb": "هل تحتاج إلى مساعدة؟ فريق الدعم لدينا يجيب خلال يوم عمل واحد، من الاثنين إلى الجمعة."
+  }
+}

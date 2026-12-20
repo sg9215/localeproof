@@ -1,0 +1,22 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "An error occurred."
+msgstr "Ein Fehler ist aufgetreten."
+
+msgid "Retrying in %d seconds"
+msgid_plural "Retrying in %d seconds (%d attempts)"
+msgstr[0] "Wiederholung in %d Sekunden"
+msgstr[1] ""
+
+msgid "Save changes"
+msgstr "Save changes"
+
+msgid "Loading"
+msgstr ""
+
+#, fuzzy
+msgid "Disk full"
+msgstr "Festplatte ist fast voll"

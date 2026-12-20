@@ -1,0 +1,18 @@
+{
+  "nav": {
+    "dashboard": "Startseite",
+    "logout": "Log out"
+  },
+  "billing": {
+    "invoice_title": "Rechnung für {company}",
+    "trial_end": "Ihre Testphase endet in {days} Tagen",
+    "confirm": "Möchten Sie <b>{projekt}</b> wirklich löschen?"
+  },
+  "items_count": "{count, plural, one {# Artikel} other {# Artikel}}",
+  "invite_sent": "Einladung an {email} gesendet",
+  "price_label": "Gesamt: {amount, number}",
+  "error_generic": "Etwas ist schiefgelaufen. Versuchen Sie es erneut.",
+  "api_hint": "Fügen Sie Ihren SchlÃ¼ssel ein, um fortzufahren",
+  "about": "Erfahren Sie mehr in unserer <a href=\"https://example.com/docs\">Dokumentation</a>",
+  "nav_beta": "Beta"
+}
