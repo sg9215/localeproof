@@ -146,7 +146,7 @@
     },
     {
       "code": "LP-019",
-      "evidence": "credential-shaped value (api-key); masked in every surface of this report; value: 'Наша служба поддержки отвечает в течение одного рабочего дня, с понедель...(+46 chars)'",
+      "evidence": "credential-shaped value (api-key); masked in every surface of this report; value: 'Токен: MASKED(api-key) внутри. Наша служба поддержки отвечает в течение ...(+47 chars)'",
       "key": "support.blurb",
       "locale": "ru",
       "name": "credential-shaped",
