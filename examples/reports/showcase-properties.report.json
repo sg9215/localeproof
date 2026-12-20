@@ -1,0 +1,92 @@
+{
+  "counts": {
+    "findings": 8,
+    "high": 7,
+    "low": 0,
+    "medium": 1
+  },
+  "engine": "localeproof/1.0.0",
+  "exit_code": 1,
+  "findings": [
+    {
+      "code": "LP-001",
+      "evidence": "source value: 'Need help? Our support team answers within one business day.'",
+      "key": "support.blurb",
+      "locale": "de",
+      "name": "missing-key",
+      "severity": "high"
+    },
+    {
+      "code": "LP-003",
+      "evidence": "locale value is byte-identical to the source; untranslated (suppress per key with --invariant)",
+      "key": "app.uninstall",
+      "locale": "de",
+      "name": "untranslated-identical",
+      "severity": "medium"
+    },
+    {
+      "code": "LP-004",
+      "evidence": "source has brace placeholder 'title'; missing from the locale value (source: 'Delete <b>{title}</b>?')",
+      "key": "app.delete_confirm",
+      "locale": "de",
+      "name": "placeholder-dropped",
+      "severity": "high"
+    },
+    {
+      "code": "LP-004",
+      "evidence": "source has brace placeholder 'days'; missing from the locale value (source: 'Expires in {days} days')",
+      "key": "app.expiry",
+      "locale": "de",
+      "name": "placeholder-dropped",
+      "severity": "high"
+    },
+    {
+      "code": "LP-005",
+      "evidence": "locale adds brace placeholder 'titel' that the source does not have (locale: 'Soll <b>{titel}</b> gelöscht werden?')",
+      "key": "app.delete_confirm",
+      "locale": "de",
+      "name": "placeholder-added",
+      "severity": "high"
+    },
+    {
+      "code": "LP-005",
+      "evidence": "locale adds printf placeholder 'auto' that the source does not have (locale: 'Läuft in %d Tagen ab')",
+      "key": "app.expiry",
+      "locale": "de",
+      "name": "placeholder-added",
+      "severity": "high"
+    },
+    {
+      "code": "LP-011",
+      "evidence": "duplicate key in properties file",
+      "key": "app.title",
+      "locale": "de",
+      "name": "duplicate-key",
+      "severity": "high"
+    },
+    {
+      "code": "LP-014",
+      "evidence": "file is not valid UTF-8 (decoded as Latin-1); properties files should be UTF-8 or \\u-escaped",
+      "key": "-",
+      "locale": "de",
+      "name": "mojibake-detected",
+      "severity": "high"
+    }
+  ],
+  "locales": [
+    {
+      "format": "properties",
+      "keys": 6,
+      "path": "examples/fixtures/app_de.properties",
+      "tag": "de"
+    }
+  ],
+  "notes": [],
+  "source": {
+    "format": "properties",
+    "keys": 7,
+    "language": "en",
+    "path": "examples/fixtures/app.properties"
+  },
+  "verdict": "BROKEN"
+}
