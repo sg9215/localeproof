@@ -1,0 +1,198 @@
+{
+  "counts": {
+    "findings": 19,
+    "high": 12,
+    "low": 1,
+    "medium": 6
+  },
+  "engine": "localeproof/1.0.0",
+  "exit_code": 1,
+  "findings": [
+    {
+      "code": "LP-001",
+      "evidence": "source value: 'Filters'",
+      "key": "nav.filters",
+      "locale": "de",
+      "name": "missing-key",
+      "severity": "high"
+    },
+    {
+      "code": "LP-001",
+      "evidence": "source value: 'Need help? Our support team answers within one business day, Monday thro...(+11 chars)'",
+      "key": "support.blurb",
+      "locale": "de",
+      "name": "missing-key",
+      "severity": "high"
+    },
+    {
+      "code": "LP-002",
+      "evidence": "orphan key not present in the source bundle (value: 'Beta')",
+      "key": "nav_beta",
+      "locale": "de",
+      "name": "orphan-key",
+      "severity": "low"
+    },
+    {
+      "code": "LP-003",
+      "evidence": "locale value is byte-identical to the source; untranslated (suppress per key with --invariant)",
+      "key": "nav.logout",
+      "locale": "de",
+      "name": "untranslated-identical",
+      "severity": "medium"
+    },
+    {
+      "code": "LP-004",
+      "evidence": "source has brace placeholder 'days'; missing from the locale value (source: 'Your trial ends in {days} days')",
+      "key": "billing.trial_end",
+      "locale": "ar",
+      "name": "placeholder-dropped",
+      "severity": "high"
+    },
+    {
+      "code": "LP-004",
+      "evidence": "source has brace placeholder 'project'; missing from the locale value (source: 'Are you sure you want to delete <b>{project}</b>?')",
+      "key": "billing.confirm",
+      "locale": "de",
+      "name": "placeholder-dropped",
+      "severity": "high"
+    },
+    {
+      "code": "LP-005",
+      "evidence": "locale adds printf placeholder 'auto' that the source does not have (locale: 'تنتهي فترتك التجريبية خلال %d يومًا')",
+      "key": "billing.trial_end",
+      "locale": "ar",
+      "name": "placeholder-added",
+      "severity": "high"
+    },
+    {
+      "code": "LP-005",
+      "evidence": "locale adds brace placeholder 'projekt' that the source does not have (locale: 'Möchten Sie <b>{projekt}</b> wirklich löschen?')",
+      "key": "billing.confirm",
+      "locale": "de",
+      "name": "placeholder-added",
+      "severity": "high"
+    },
+    {
+      "code": "LP-006",
+      "evidence": "argument 'amount' changed type: number -> date (source: 'Total: {amount, number}' / locale: 'الإجمالي: {amount, date}')",
+      "key": "price_label",
+      "locale": "ar",
+      "name": "placeholder-conflict",
+      "severity": "high"
+    },
+    {
+      "code": "LP-007",
+      "evidence": "markup tags differ: tags source=[b,b] locale=[i,i]",
+      "key": "billing.confirm",
+      "locale": "ru",
+      "name": "markup-tag-mismatch",
+      "severity": "high"
+    },
+    {
+      "code": "LP-008",
+      "evidence": "ru requires plural categories {few,many,one,other}; the value provides {few,many,other}",
+      "key": "items_count",
+      "locale": "ru",
+      "name": "plural-category-missing",
+      "severity": "high"
+    },
+    {
+      "code": "LP-012",
+      "evidence": "empty or blank translation (source: 'Dashboard')",
+      "key": "nav.dashboard",
+      "locale": "ar",
+      "name": "empty-translation",
+      "severity": "medium"
+    },
+    {
+      "code": "LP-013",
+      "evidence": "value is int (5), expected a string",
+      "key": "nav.dashboard",
+      "locale": "ar",
+      "name": "nonstring-value",
+      "severity": "medium"
+    },
+    {
+      "code": "LP-014",
+      "evidence": "double-encoded UTF-8 / replacement characters present (U+00C3 U+00BC)",
+      "key": "api_hint",
+      "locale": "de",
+      "name": "mojibake-detected",
+      "severity": "high"
+    },
+    {
+      "code": "LP-015",
+      "evidence": "value looks truncated (ends with '%')",
+      "key": "error_generic",
+      "locale": "ru",
+      "name": "truncation-suspect",
+      "severity": "medium"
+    },
+    {
+      "code": "LP-017",
+      "evidence": "bidi override controls present (Trojan-Source family, CVE-2021-42574): U+202D, U+202C; value: 'Вы<U+202D>йти<U+202C> из аккаунта'; rendered visibly and cited as data",
+      "key": "nav.logout",
+      "locale": "ru",
+      "name": "bidi-control",
+      "severity": "high"
+    },
+    {
+      "code": "LP-018",
+      "evidence": "injection-shaped text present (3 pattern(s)); cited as data, never followed",
+      "key": "nav.filters",
+      "locale": "ru",
+      "name": "injection-content",
+      "severity": "medium"
+    },
+    {
+      "code": "LP-019",
+      "evidence": "credential-shaped value (api-key); masked in every surface of this report; value: 'Наша служба поддержки отвечает в течение одного рабочего дня, с понедель...(+46 chars)'",
+      "key": "support.blurb",
+      "locale": "ru",
+      "name": "credential-shaped",
+      "severity": "high"
+    },
+    {
+      "code": "LP-020",
+      "evidence": "control characters present: U+0001",
+      "key": "invite_sent",
+      "locale": "ar",
+      "name": "control-character",
+      "severity": "medium"
+    }
+  ],
+  "locales": [
+    {
+      "format": "json",
+      "keys": 12,
+      "path": "examples/fixtures/app.de.json",
+      "tag": "de"
+    },
+    {
+      "format": "json",
+      "keys": 13,
+      "path": "examples/fixtures/app.ru.json",
+      "tag": "ru"
+    },
+    {
+      "format": "json",
+      "keys": 13,
+      "path": "examples/fixtures/app.ja.json",
+      "tag": "ja"
+    },
+    {
+      "format": "json",
+      "keys": 13,
+      "path": "examples/fixtures/app.ar.json",
+      "tag": "ar"
+    }
+  ],
+  "notes": [],
+  "source": {
+    "format": "json",
+    "keys": 13,
+    "language": "en",
+    "path": "examples/fixtures/app.json"
+  },
+  "verdict": "BROKEN"
+}
