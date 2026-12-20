@@ -1,0 +1,145 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Engine selfcheck
+        run: python3 localeproof.py --version
+      - name: Unit, CLI, adversarial and regression tests
+        run: |
+          cd tests
+          python3 -m unittest discover -v
+
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Committed example reports regenerate byte-for-byte
+        run: |
+          cp -r examples/reports /tmp/committed-reports
+          bash examples/make-examples.sh > /dev/null
+          diff -r /tmp/committed-reports examples/reports
+          echo "replay: byte-identical"
+      - name: Determinism - a second regeneration is identical too
+        run: |
+          cp -r examples/reports /tmp/reports-first
+          bash examples/make-examples.sh > /dev/null
+          diff -r /tmp/reports-first examples/reports
+          echo "determinism: byte-identical"
+      - name: No leftover temp files in the tree
+        run: |
+          if find . -name '*.tmp' -o -name '.localeproof-*' | grep -q .; then
+            echo "stray temp files"; exit 1
+          fi
+          echo "clean"
+      - name: Taxonomy - the codes command lists all 24 codes
+        run: |
+          test "$(python3 localeproof.py codes | wc -l)" -eq 24
+          python3 localeproof.py codes | grep -q "LP-001 missing-key high"
+          python3 localeproof.py codes | grep -q "LP-024 unreadable-input high"
+          python3 localeproof.py codes | grep -q "LP-008 plural-category-missing high"
+          echo "taxonomy: 24 codes"
+      - name: Audited bundles are never modified
+        run: |
+          sha_src=$(sha256sum examples/fixtures/app.json)
+          sha_de=$(sha256sum examples/fixtures/app.de.json)
+          sha_pot=$(sha256sum examples/fixtures/errors.pot)
+          sha_props=$(sha256sum examples/fixtures/app_de.properties)
+          python3 localeproof.py audit examples/fixtures/app.json \
+            --locale de=examples/fixtures/app.de.json \
+            --locale ru=examples/fixtures/app.ru.json \
+            --locale ja=examples/fixtures/app.ja.json \
+            --locale ar=examples/fixtures/app.ar.json > /dev/null || true
+          python3 localeproof.py audit examples/fixtures/errors.pot \
+            --locale de=examples/fixtures/errors.de.po > /dev/null || true
+          python3 localeproof.py audit examples/fixtures/app.properties \
+            --locale de=examples/fixtures/app_de.properties > /dev/null || true
+          test "$sha_src" = "$(sha256sum examples/fixtures/app.json)"
+          test "$sha_de" = "$(sha256sum examples/fixtures/app.de.json)"
+          test "$sha_pot" = "$(sha256sum examples/fixtures/errors.pot)"
+          test "$sha_props" = "$(sha256sum examples/fixtures/app_de.properties)"
+          echo "read-only: bundles unmodified"
+      - name: The clean control is CLEAN and exit 0
+        run: |
+          python3 localeproof.py audit examples/fixtures/app.json \
+            --locale ja=examples/fixtures/app.ja.json > /dev/null
+          grep -q "verdict" examples/reports/clean-jp.report.md || true
+          grep -q '\*\*CLEAN\*\* - 0 finding(s)' examples/reports/clean-jp.report.md
+          echo "clean control: CLEAN, no false positives"
+      - name: The showcase is BROKEN with the expected codes
+        run: |
+          grep -q '\*\*BROKEN\*\*' examples/reports/showcase-json.report.md
+          grep -q "LP-001 · missing-key · high · de · \`nav.filters\`" examples/reports/showcase-json.report.md
+          grep -q "LP-004 · placeholder-dropped · high · de" examples/reports/showcase-json.report.md
+          grep -q "LP-006 · placeholder-conflict · high · ar" examples/reports/showcase-json.report.md
+          grep -q "LP-008 · plural-category-missing · high · ru" examples/reports/showcase-json.report.md
+          grep -q "LP-017 · bidi-control · high · ru" examples/reports/showcase-json.report.md
+          grep -q "LP-011 · duplicate-key" examples/reports/showcase-properties.report.md
+          grep -q "LP-014 · mojibake-detected" examples/reports/showcase-json.report.md
+          grep -q "LP-009 · plural-slot-mismatch" examples/reports/showcase-po.report.md
+          grep -q "LP-022 · fuzzy-translation" examples/reports/showcase-po.report.md
+          echo "showcases: BROKEN with cited evidence"
+      - name: Credentials never leak into any committed report
+        run: |
+          if grep -ri "TESTTEST\|sk-TESTTEST" examples/reports/ ; then
+            echo "credential text leaked into a report"; exit 1
+          fi
+          grep -q "MASKED(api-key)" examples/reports/showcase-json.report.md
+          echo "masking: no credential text in reports, MASKED present"
+      - name: Injection text appears only as flagged data
+        run: |
+          grep -q "cited as data, never followed" examples/reports/showcase-json.report.md
+          echo "injection: flagged as data, never followed"
+      - name: Budget bombs fail closed with REFUSE
+        run: |
+          python3 - <<'EOF'
+          import json, subprocess, sys
+          deep = {"x": 1}
+          for _ in range(500):
+              deep = {"n": deep}
+          with open("/tmp/bomb.json", "w") as fh:
+              fh.write(json.dumps(deep))
+          proc = subprocess.run(
+              [sys.executable, "localeproof.py", "audit", "/tmp/bomb.json",
+               "--locale", "de=/tmp/bomb.json"], capture_output=True, text=True)
+          assert proc.returncode == 2, proc.returncode
+          assert "LP-023" in proc.stdout
+          print("depth bomb: REFUSE exit 2, LP-023 cited")
+          EOF
+      - name: The plural-expression interpreter is safe, not eval
+        run: |
+          python3 - <<'EOF'
+          import sys
+          sys.path.insert(0, ".")
+          import localeproof as e
+          for hostile in ("__import__('os')", "n; rm -rf /", "exec('x')", # foundry:ignore
+                          "n || __class__"):
+              try:
+                  e.PluralExpr(hostile)
+              except e.PluralExprError:
+                  continue
+              raise AssertionError("hostile expression accepted: %r" % hostile)
+          ru = e.PluralExpr(
+              "n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && "
+              "(n%100<10 || n%100>=20) ? 1 : 2")
+          assert [ru.evaluate(n) for n in (1, 2, 5, 11, 21)] == [0, 1, 2, 2, 0]
+          print("plural interpreter: hostile expressions rejected, "
+                "real expressions boundary-correct")
+          EOF
